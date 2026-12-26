@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="TwoFriends — বন্ধুদের সাথে সহজে কথা বলুন">
+<link rel="manifest" href="manifest.webmanifest">
+<title>TwoFriends — বন্ধুদের আড্ডা</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--line:#263650;--text:#f4f7fb;--muted:#93a4bb;--mint:#72e4c1;--blue:#78a9ff;--pink:#f49bc8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#203b55 0%,transparent 42%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Noto Sans Bengali",sans-serif;min-height:100vh}
+button,input{font:inherit}.app{max-width:480px;min-height:100vh;margin:auto;padding:20px 16px 92px;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 24px}.brand{display:flex;gap:11px;align-items:center}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,var(--mint),#70a9ff);display:grid;place-items:center;color:#092033;font-size:22px;font-weight:900;box-shadow:0 8px 28px #72e4c133}.brand h1{font-size:19px;margin:0;letter-spacing:.2px}.brand p{font-size:11px;color:var(--muted);margin:3px 0 0}.iconbtn{width:40px;height:40px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:white;font-size:18px}
+.welcome{padding:22px;border-radius:25px;background:linear-gradient(130deg,#1c3850,#17243a 70%);border:1px solid #35506a;position:relative;overflow:hidden}.welcome:after{content:"✦";position:absolute;font-size:100px;color:#72e4c114;right:18px;top:0}.eyebrow{color:var(--mint);font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.welcome h2{font-size:26px;line-height:1.3;margin:10px 0 7px;max-width:290px}.welcome p{color:#b9c8d9;font-size:13px;line-height:1.65;margin:0;max-width:300px}.cta{margin-top:18px;border:0;border-radius:14px;padding:13px 18px;background:var(--mint);color:#092033;font-weight:800;box-shadow:0 7px 22px #72e4c12b}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:25px 3px 13px}.sectionhead h3{font-size:16px;margin:0}.sectionhead a{font-size:12px;color:var(--mint);text-decoration:none}
+.search{display:flex;align-items:center;gap:10px;padding:13px 15px;border:1px solid var(--line);border-radius:15px;background:var(--panel);color:var(--muted);margin-bottom:19px}.search input{border:0;outline:0;background:transparent;color:var(--text);width:100%;font-size:13px}
+.online{display:flex;gap:14px;overflow:auto;padding:2px 1px 8px}.person{min-width:66px;text-align:center}.avatar{width:53px;height:53px;margin:auto;border-radius:19px;display:grid;place-items:center;font-size:21px;font-weight:800;position:relative;background:linear-gradient(145deg,#426b85,#263b5b);border:1px solid #4b6680}.avatar.green{background:linear-gradient(145deg,#287b72,#244d5c)}.avatar.pink{background:linear-gradient(145deg,#90516e,#493a67)}.avatar.gold{background:linear-gradient(145deg,#98703e,#51465a)}.dot{position:absolute;width:11px;height:11px;border-radius:50%;background:#61e6a9;border:2px solid var(--bg);right:-1px;bottom:0}.person span{display:block;margin-top:7px;color:#cbd6e4;font-size:11px}
+.chatlist{display:grid;gap:9px}.chat{display:flex;align-items:center;gap:12px;padding:13px;border-radius:18px;background:linear-gradient(110deg,var(--panel),#111b2b);border:1px solid #202f46;cursor:pointer}.chat .avatar{flex:0 0 50px;width:50px;height:50px;border-radius:17px}.chatmain{min-width:0;flex:1}.chatname{display:flex;justify-content:space-between;gap:8px;align-items:center}.chatname strong{font-size:13px}.time{font-size:10px;color:var(--muted)}.preview{font-size:11px;color:var(--muted);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.badge{background:#234b49;color:var(--mint);font-size:10px;padding:3px 7px;border-radius:20px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:flex;justify-content:space-around;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:#0d1727ed;backdrop-filter:blur(16px);border-top:1px solid var(--line)}nav button{border:0;background:none;color:#8294ac;font-size:10px;display:grid;gap:5px;justify-items:center}nav button b{font-size:19px;font-weight:500}nav button.active{color:var(--mint)}
+.notice{margin-top:20px;padding:12px 14px;border:1px solid #514b35;background:#282719;border-radius:14px;color:#d8c99b;font-size:10px;line-height:1.6}
+.screen{display:none}.screen.active{display:block}
+.chatview{position:fixed;inset:0;z-index:5;background:var(--bg);max-width:480px;margin:auto;display:none;flex-direction:column}.chatview.show{display:flex}.chatbar{padding:18px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);background:#111c2d}.back{border:0;background:transparent;color:white;font-size:24px}.chatbar .avatar{width:40px;height:40px;border-radius:14px;font-size:16px}.chatbar strong{font-size:13px}.chatbar small{display:block;color:var(--mint);font-size:10px;margin-top:3px}.messages{flex:1;overflow:auto;padding:20px 15px;display:flex;flex-direction:column;gap:12px}.bubble{max-width:78%;padding:12px 14px;border-radius:17px;background:#1b2a40;color:#e8eff8;font-size:13px;line-height:1.55;align-self:flex-start}.bubble.me{background:#286c67;align-self:flex-end;border-bottom-right-radius:5px}.bubble:not(.me){border-bottom-left-radius:5px}.stamp{display:block;font-size:9px;color:#9eb1c7;margin-top:5px;text-align:right}.composer{display:flex;gap:8px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#111c2d}.composer input{flex:1;min-width:0;background:#1b2a40;border:1px solid #2c405d;border-radius:14px;padding:12px;color:white;outline:0}.composer button{width:46px;border:0;border-radius:14px;background:var(--mint);color:#092033;font-size:18px}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:25px}
+</style></head>
+<body><main class="app">
+<header><div class="brand"><div class="logo">✦</div><div><h1>TwoFriends</h1><p>বন্ধুত্বের ছোট্ট এক জায়গা</p></div></div><button class="iconbtn" aria-label="Notifications">♧</button></header>
+<section id="home" class="screen active">
+<div class="welcome"><div class="eyebrow">YOUR SPACE, YOUR PEOPLE</div><h2>আজ কার সাথে আড্ডা হবে?</h2><p>আপনার পরিচিত বন্ধুদের সাথে কথা বলুন, গল্প শেয়ার করুন আর যোগাযোগ রাখুন।</p><button class="cta" onclick="document.getElementById('search').focus()">বন্ধু খুঁজুন&nbsp; →</button></div>
+<div class="sectionhead"><h3>অনলাইনে আছে</h3><a href="#" onclick="return false">সব দেখুন</a></div>
+<div class="online">
+<div class="person"><div class="avatar green">র<span class="dot"></span></div><span>রাফি</span></div>
+<div class="person"><div class="avatar pink">স<span class="dot"></span></div><span>সাদিয়া</span></div>
+<div class="person"><div class="avatar gold">আ<span class="dot"></span></div><span>আরিফ</span></div>
+<div class="person"><div class="avatar">ম<span class="dot"></span></div><span>মেহেদী</span></div>
+<div class="person"><div class="avatar pink">ন</div><span>নিশাত</span></div>
+</div>
+<div class="sectionhead"><h3>সাম্প্রতিক চ্যাট</h3><a href="#" onclick="return false">সব চ্যাট</a></div>
+<div class="search">⌕ <input id="search" placeholder="বন্ধুর নাম লিখে খুঁজুন..." oninput="filterChats(this.value)"></div>
+<div class="chatlist" id="chatlist">
+<div class="chat" data-name="রাফি" onclick="openChat('রাফি','র','green','অনলাইনে')"><div class="avatar green">র</div><div class="chatmain"><div class="chatname"><strong>রাফি</strong><span class="time">এখন</span></div><div class="preview">আজকে সময় হবে? একটু কথা ছিল।</div></div><span class="badge">2</span></div>
+<div class="chat" data-name="সাদিয়া" onclick="openChat('সাদিয়া','স','pink','অনলাইনে')"><div class="avatar pink">স</div><div class="chatmain"><div class="chatname"><strong>সাদিয়া</strong><span class="time">১০:৪২</span></div><div class="preview">ছবিগুলো অনেক সুন্দর হয়েছে 😊</div></div></div>
+<div class="chat" data-name="আরিফ" onclick="openChat('আরিফ','আ','gold','শেষ দেখা ১ ঘণ্টা আগে')"><div class="avatar gold">আ</div><div class="chatmain"><div class="chatname"><strong>আরিফ</strong><span class="time">গতকাল</span></div><div class="preview">ঠিক আছে, পরে কথা হবে।</div></div></div>
+</div>
+<div class="notice">🔒 নিরাপদে থাকুন: শুধু পরিচিত ও বিশ্বাসযোগ্য বন্ধুদের সাথেই যোগাযোগ করুন। ব্যক্তিগত তথ্য, পাসওয়ার্ড বা OTP শেয়ার করবেন না।</div>
+</section>
+<section id="friends" class="screen"><div class="sectionhead"><h3>আপনার বন্ধুরা</h3></div><div class="empty">বন্ধুদের তালিকা এখানে দেখা যাবে।</div></section>
+<section id="profile" class="screen"><div class="sectionhead"><h3>প্রোফাইল</h3></div><div class="chat" style="cursor:default"><div class="avatar">ত</div><div class="chatmain"><strong>আপনার প্রোফাইল</strong><div class="preview">TwoFriends সদস্য</div></div></div><div class="notice">এটি একটি UI ডেমো। বাস্তব অ্যাকাউন্ট, সার্ভার বা অনলাইন মেসেজিং এখনো যুক্ত করা হয়নি।</div></section>
+<nav><button class="active" onclick="tab('home',this)"><b>⌂</b>হোম</button><button onclick="tab('friends',this)"><b>♧</b>বন্ধুরা</button><button onclick="tab('profile',this)"><b>◎</b>প্রোফাইল</button></nav>
+</main>
+<div class="chatview" id="chatview"><div class="chatbar"><button class="back" onclick="closeChat()">‹</button><div class="avatar green" id="chatavatar">র</div><div><strong id="chatperson">রাফি</strong><small id="chatstatus">অনলাইনে</small></div></div><div class="messages" id="messages"><div class="bubble">হ্যালো! কেমন আছো?<span class="stamp">১০:৩০</span></div><div class="bubble me">ভালো আছি। তুমি কেমন?<span class="stamp">১০:৩১</span></div><div class="bubble">আমিও ভালো। আজকে সময় হবে? একটু কথা ছিল।<span class="stamp">১০:৩২</span></div></div><form class="composer" onsubmit="sendMessage(event)"><input id="messageInput" placeholder="মেসেজ লিখুন..." autocomplete="off"><button aria-label="Send">➤</button></form></div>
+<script>
+function tab(id,btn){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
+function filterChats(q){document.querySelectorAll('.chatlist .chat').forEach(c=>c.style.display=c.dataset.name.toLowerCase().includes(q.toLowerCase())?'flex':'none')}
+function openChat(name,letter,color,status){document.getElementById('chatperson').textContent=name;document.getElementById('chatavatar').textContent=letter;document.getElementById('chatavatar').className='avatar '+color;document.getElementById('chatstatus').textContent=status;document.getElementById('chatview').classList.add('show')}
+function closeChat(){document.getElementById('chatview').classList.remove('show')}
+function sendMessage(e){e.preventDefault();let i=document.getElementById('messageInput'),v=i.value.trim();if(!v)return;let b=document.createElement('div');b.className='bubble me';b.textContent=v;let s=document.createElement('span');s.className='stamp';s.textContent='এখন';b.appendChild(s);document.getElementById('messages').appendChild(b);i.value='';document.getElementById('messages').scrollTop=999999}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
