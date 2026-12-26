@@ -2,56 +2,211 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><meta name="description" content="TwoFriends — বন্ধুদের সাথে সহজে কথা বলুন">
+<meta name="theme-color" content="#101426"><meta name="description" content="TwoFriends — বন্ধুদের সাথে নিরাপদে কথা বলুন">
 <link rel="manifest" href="manifest.webmanifest">
 <title>TwoFriends — বন্ধুদের আড্ডা</title>
 <style>
-:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--line:#263650;--text:#f4f7fb;--muted:#93a4bb;--mint:#72e4c1;--blue:#78a9ff;--pink:#f49bc8}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#203b55 0%,transparent 42%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Noto Sans Bengali",sans-serif;min-height:100vh}
-button,input{font:inherit}.app{max-width:480px;min-height:100vh;margin:auto;padding:20px 16px 92px;position:relative}
-header{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 24px}.brand{display:flex;gap:11px;align-items:center}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,var(--mint),#70a9ff);display:grid;place-items:center;color:#092033;font-size:22px;font-weight:900;box-shadow:0 8px 28px #72e4c133}.brand h1{font-size:19px;margin:0;letter-spacing:.2px}.brand p{font-size:11px;color:var(--muted);margin:3px 0 0}.iconbtn{width:40px;height:40px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:white;font-size:18px}
-.welcome{padding:22px;border-radius:25px;background:linear-gradient(130deg,#1c3850,#17243a 70%);border:1px solid #35506a;position:relative;overflow:hidden}.welcome:after{content:"✦";position:absolute;font-size:100px;color:#72e4c114;right:18px;top:0}.eyebrow{color:var(--mint);font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.welcome h2{font-size:26px;line-height:1.3;margin:10px 0 7px;max-width:290px}.welcome p{color:#b9c8d9;font-size:13px;line-height:1.65;margin:0;max-width:300px}.cta{margin-top:18px;border:0;border-radius:14px;padding:13px 18px;background:var(--mint);color:#092033;font-weight:800;box-shadow:0 7px 22px #72e4c12b}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:25px 3px 13px}.sectionhead h3{font-size:16px;margin:0}.sectionhead a{font-size:12px;color:var(--mint);text-decoration:none}
-.search{display:flex;align-items:center;gap:10px;padding:13px 15px;border:1px solid var(--line);border-radius:15px;background:var(--panel);color:var(--muted);margin-bottom:19px}.search input{border:0;outline:0;background:transparent;color:var(--text);width:100%;font-size:13px}
-.online{display:flex;gap:14px;overflow:auto;padding:2px 1px 8px}.person{min-width:66px;text-align:center}.avatar{width:53px;height:53px;margin:auto;border-radius:19px;display:grid;place-items:center;font-size:21px;font-weight:800;position:relative;background:linear-gradient(145deg,#426b85,#263b5b);border:1px solid #4b6680}.avatar.green{background:linear-gradient(145deg,#287b72,#244d5c)}.avatar.pink{background:linear-gradient(145deg,#90516e,#493a67)}.avatar.gold{background:linear-gradient(145deg,#98703e,#51465a)}.dot{position:absolute;width:11px;height:11px;border-radius:50%;background:#61e6a9;border:2px solid var(--bg);right:-1px;bottom:0}.person span{display:block;margin-top:7px;color:#cbd6e4;font-size:11px}
-.chatlist{display:grid;gap:9px}.chat{display:flex;align-items:center;gap:12px;padding:13px;border-radius:18px;background:linear-gradient(110deg,var(--panel),#111b2b);border:1px solid #202f46;cursor:pointer}.chat .avatar{flex:0 0 50px;width:50px;height:50px;border-radius:17px}.chatmain{min-width:0;flex:1}.chatname{display:flex;justify-content:space-between;gap:8px;align-items:center}.chatname strong{font-size:13px}.time{font-size:10px;color:var(--muted)}.preview{font-size:11px;color:var(--muted);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.badge{background:#234b49;color:var(--mint);font-size:10px;padding:3px 7px;border-radius:20px}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:flex;justify-content:space-around;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:#0d1727ed;backdrop-filter:blur(16px);border-top:1px solid var(--line)}nav button{border:0;background:none;color:#8294ac;font-size:10px;display:grid;gap:5px;justify-items:center}nav button b{font-size:19px;font-weight:500}nav button.active{color:var(--mint)}
-.notice{margin-top:20px;padding:12px 14px;border:1px solid #514b35;background:#282719;border-radius:14px;color:#d8c99b;font-size:10px;line-height:1.6}
-.screen{display:none}.screen.active{display:block}
-.chatview{position:fixed;inset:0;z-index:5;background:var(--bg);max-width:480px;margin:auto;display:none;flex-direction:column}.chatview.show{display:flex}.chatbar{padding:18px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);background:#111c2d}.back{border:0;background:transparent;color:white;font-size:24px}.chatbar .avatar{width:40px;height:40px;border-radius:14px;font-size:16px}.chatbar strong{font-size:13px}.chatbar small{display:block;color:var(--mint);font-size:10px;margin-top:3px}.messages{flex:1;overflow:auto;padding:20px 15px;display:flex;flex-direction:column;gap:12px}.bubble{max-width:78%;padding:12px 14px;border-radius:17px;background:#1b2a40;color:#e8eff8;font-size:13px;line-height:1.55;align-self:flex-start}.bubble.me{background:#286c67;align-self:flex-end;border-bottom-right-radius:5px}.bubble:not(.me){border-bottom-left-radius:5px}.stamp{display:block;font-size:9px;color:#9eb1c7;margin-top:5px;text-align:right}.composer{display:flex;gap:8px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#111c2d}.composer input{flex:1;min-width:0;background:#1b2a40;border:1px solid #2c405d;border-radius:14px;padding:12px;color:white;outline:0}.composer button{width:46px;border:0;border-radius:14px;background:var(--mint);color:#092033;font-size:18px}
-.empty{color:var(--muted);font-size:13px;text-align:center;padding:25px}
-</style></head>
-<body><main class="app">
-<header><div class="brand"><div class="logo">✦</div><div><h1>TwoFriends</h1><p>বন্ধুত্বের ছোট্ট এক জায়গা</p></div></div><button class="iconbtn" aria-label="Notifications">♧</button></header>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--line:#263650;--text:#f4f7fb;--muted:#93a4bb;--mint:#72e4c1;--blue:#78a9ff;--red:#ff8f9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#203b55 0%,transparent 42%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;min-height:100vh}
+button,input{font:inherit}.app{max-width:520px;min-height:100vh;margin:auto;padding:18px 15px 95px}
+header{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 20px}.brand{display:flex;gap:11px;align-items:center}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,var(--mint),#70a9ff);display:grid;place-items:center;color:#092033;font-size:22px;font-weight:900}.brand h1{font-size:19px;margin:0}.brand p{font-size:11px;color:var(--muted);margin:3px 0 0}
+.card{padding:17px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(110deg,var(--panel),#111b2b);margin:13px 0}.welcome{padding:21px;border-radius:23px;background:linear-gradient(130deg,#1c3850,#17243a 70%);border:1px solid #35506a}.welcome h2{font-size:24px;margin:8px 0}.muted{color:var(--muted);font-size:13px;line-height:1.6}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 3px 10px}.sectionhead h3{font-size:16px;margin:0}
+input{width:100%;background:#0d1727;border:1px solid #344761;border-radius:12px;padding:12px;color:white;outline:none;margin:6px 0}button{border:0;border-radius:12px;padding:11px 14px;background:var(--mint);color:#092033;font-weight:800;cursor:pointer}.secondary{background:#263b55;color:#eaf2ff}.danger{background:#532b39;color:#ffdce2}.row{display:flex;gap:8px;align-items:center}.row input{flex:1;min-width:0}.hidden{display:none!important}.screen{display:none}.screen.active{display:block}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:flex;justify-content:space-around;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:#0d1727ed;backdrop-filter:blur(16px);border-top:1px solid var(--line);z-index:3}nav button{background:none;color:#8294ac;font-size:11px;padding:7px}nav button.active{color:var(--mint)}
+.item{padding:12px;border:1px solid #263650;border-radius:15px;margin:8px 0;background:#111c2d}.item strong{font-size:14px}.item small{display:block;color:var(--muted);margin-top:4px}.item .actions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}.item .actions button{font-size:12px;padding:8px 10px}
+.notice{padding:12px;border:1px solid #514b35;background:#282719;border-radius:14px;color:#e3d4a6;font-size:12px;line-height:1.6;margin:14px 0}
+#chatPanel{position:fixed;inset:0;z-index:5;background:var(--bg);max-width:520px;margin:auto;display:none;flex-direction:column}#chatPanel.show{display:flex}.chatbar{padding:15px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;background:#111c2d}.chatbar button{background:none;color:white;font-size:22px;padding:5px}.messages{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:9px}.bubble{max-width:82%;padding:11px 13px;border-radius:16px;background:#1b2a40;align-self:flex-start;overflow-wrap:anywhere;font-size:14px}.bubble.me{background:#286c67;align-self:flex-end}.bubble small{display:block;color:#b9c8d9;font-size:9px;text-align:right;margin-top:4px}.composer{display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#111c2d}.composer input{margin:0;min-width:0}.composer button{min-width:46px}.composer #recordBtn{background:#263b55;color:#eaf2ff}.composer #recordBtn.recording{background:#b93850;color:#fff}.voicePlayer{display:block;max-width:100%;width:230px;margin:5px 0}
+#authPanel{max-width:440px;margin:7vh auto;padding:18px}.status{font-size:12px;color:var(--mint);min-height:20px}.code{font-size:23px;letter-spacing:3px;color:var(--mint);font-weight:900}
+
+/* Premium glassmorphism refresh */
+:root{
+ --bg:#090d1c;--panel:rgba(23,31,55,.58);--panel2:rgba(37,49,79,.58);
+ --line:rgba(190,210,255,.16);--text:#f7f8ff;--muted:#aab5ce;
+ --mint:#86f2d0;--blue:#9bbaff;--red:#ff91a5;
+}
+body{
+ background:
+ radial-gradient(ellipse at 8% 4%,rgba(95,116,255,.28),transparent 38%),
+ radial-gradient(ellipse at 92% 18%,rgba(63,220,190,.16),transparent 34%),
+ radial-gradient(ellipse at 50% 100%,rgba(119,91,255,.18),transparent 42%),
+ #090d1c;
+ background-attachment:fixed;
+}
+.app{padding-top:22px}
+header{margin-bottom:24px}
+.brand h1{letter-spacing:.2px;font-weight:850}
+.logo{border-radius:16px;background:linear-gradient(145deg,#9df7dc 0%,#83b7ff 55%,#b4a1ff 100%);box-shadow:0 8px 28px rgba(111,190,255,.24),inset 0 1px 0 #ffffffa8}
+.card,.item,.welcome,#authPanel{
+ background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.035));
+ border:1px solid rgba(214,228,255,.19);
+ box-shadow:0 14px 38px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.10);
+ backdrop-filter:blur(22px) saturate(145%);
+ -webkit-backdrop-filter:blur(22px) saturate(145%);
+}
+.card{border-radius:24px;padding:19px}
+.welcome{border-radius:27px;padding:23px;background:linear-gradient(125deg,rgba(105,130,255,.25),rgba(76,218,190,.10) 58%,rgba(255,255,255,.055))}
+.welcome h2{font-size:27px;letter-spacing:-.5px}
+.sectionhead{margin-top:25px}
+.sectionhead h3{font-weight:800;letter-spacing:.1px}
+input{
+ background:rgba(6,12,27,.48);border:1px solid rgba(200,218,255,.20);
+ border-radius:15px;padding:14px;color:var(--text);
+ box-shadow:inset 0 1px 5px rgba(0,0,0,.16);
+}
+input:focus{border-color:rgba(134,242,208,.75);box-shadow:0 0 0 3px rgba(134,242,208,.10)}
+button{
+ border-radius:15px;padding:12px 16px;
+ background:linear-gradient(135deg,#9af4d5,#8dbbff);
+ box-shadow:0 7px 22px rgba(108,190,211,.18),inset 0 1px 0 rgba(255,255,255,.65);
+ transition:transform .16s ease,filter .16s ease;
+}
+button:active{transform:scale(.97);filter:brightness(.94)}
+.secondary{background:rgba(155,180,230,.13);color:#edf3ff;border:1px solid rgba(205,220,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.danger{background:rgba(255,105,135,.16);color:#ffdce5;border:1px solid rgba(255,145,165,.22);box-shadow:none}
+.item{border-radius:19px;padding:15px}
+nav{
+ background:rgba(13,19,39,.66);border:1px solid rgba(210,225,255,.15);
+ border-bottom:0;border-radius:22px 22px 0 0;
+ box-shadow:0 -12px 38px rgba(0,0,0,.22);
+ backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);
+}
+nav button{box-shadow:none;background:transparent}
+nav button.active{color:var(--mint);text-shadow:0 0 18px rgba(134,242,208,.5)}
+.code{text-shadow:0 0 24px rgba(134,242,208,.22)}
+.notice{background:rgba(115,91,38,.16);border-color:rgba(255,216,142,.22);border-radius:16px;backdrop-filter:blur(14px)}
+#chatPanel{background:radial-gradient(ellipse at 0 0,rgba(95,116,255,.16),transparent 45%),#090d1c}
+.chatbar,.composer{
+ background:rgba(17,25,47,.76);border-color:rgba(205,220,255,.15);
+ backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+}
+.chatbar{padding-top:calc(15px + env(safe-area-inset-top))}
+.composer{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.bubble{background:rgba(116,145,200,.17);border:1px solid rgba(210,225,255,.12);border-radius:18px 18px 18px 5px;backdrop-filter:blur(12px)}
+.bubble.me{background:linear-gradient(135deg,rgba(57,169,143,.45),rgba(72,125,207,.40));border-color:rgba(157,245,220,.2);border-radius:18px 18px 5px 18px}
+.voicePlayer{filter:saturate(.8);border-radius:12px}
+#authPanel{margin:6vh 15px 0;max-width:490px;border-radius:27px;padding:23px}
+#authPanel h2{font-size:25px}
+.status{padding-top:4px}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+ .card,.item,.welcome,#authPanel,nav,.chatbar,.composer{background:rgba(24,34,58,.96)}
+}
+
+
+/* Personal theme choices */
+body[data-theme="midnight"]{--bg:#0b1220;--panel:rgba(18,29,48,.78);--panel2:#18263d;--line:#33445f;--text:#f4f7fb;--muted:#a3b2c8;--mint:#72e4c1;--blue:#78a9ff}
+body[data-theme="ocean"]{--bg:#071a2b;--panel:rgba(9,47,67,.78);--panel2:#10445b;--line:#23627a;--text:#eafaff;--muted:#a5c9d7;--mint:#5ce1e6;--blue:#63b8ff}
+body[data-theme="purple"]{--bg:#170f2b;--panel:rgba(39,25,65,.8);--panel2:#30204d;--line:#59427a;--text:#f8f1ff;--muted:#c0afd8;--mint:#c5a0ff;--blue:#8b9cff}
+body[data-theme="rose"]{--bg:#24101d;--panel:rgba(59,29,48,.8);--panel2:#49263c;--line:#75445f;--text:#fff2f7;--muted:#d4adbf;--mint:#ff9fc5;--blue:#c5a1ff}
+body[data-theme="emerald"]{--bg:#081d19;--panel:rgba(15,53,43,.8);--panel2:#174c3c;--line:#2b715b;--text:#effff7;--muted:#a8cdbd;--mint:#7ce6ad;--blue:#80d9c9}
+body[data-theme="light"]{--bg:#edf3f8;--panel:rgba(255,255,255,.82);--panel2:#e3edf5;--line:#cbd8e4;--text:#17283a;--muted:#60758a;--mint:#087e78;--blue:#2868bb}
+body[data-theme="light"]{background:radial-gradient(ellipse at 15% 0%,#d6e9f5 0%,transparent 48%),var(--bg)}
+body[data-theme="light"] .card,body[data-theme="light"] .item{background:rgba(255,255,255,.72);border-color:var(--line)}
+body[data-theme="light"] input{background:#fff;color:#17283a;border-color:#cbd8e4}
+body[data-theme="light"] nav,body[data-theme="light"] .chatbar{background:rgba(245,250,255,.9);color:#17283a}
+body[data-theme="light"] nav button{color:#60758a}
+body[data-theme="light"] nav button.active{color:#087e78}
+body[data-theme="light"] .welcome{background:linear-gradient(130deg,#d9edf5,#e8e5f7);border-color:#c5d8e6}
+body[data-theme="light"] .welcome h2{color:#17283a}
+body[data-theme="light"] .secondary{background:#dce8f1;color:#20364a}
+.theme-card{backdrop-filter:blur(18px)}
+.theme-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.theme-choice{display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 5px;background:rgba(120,150,180,.12);border:1px solid var(--line);color:var(--text);font-size:12px}
+.theme-choice.selected{outline:2px solid var(--mint);background:rgba(120,180,180,.18)}
+.swatch{width:38px;height:25px;border-radius:9px;border:1px solid #ffffff55;display:block}
+.swatch.midnight{background:linear-gradient(120deg,#0b1220 50%,#72e4c1 50%)}
+.swatch.ocean{background:linear-gradient(120deg,#071a2b 50%,#5ce1e6 50%)}
+.swatch.purple{background:linear-gradient(120deg,#170f2b 50%,#c5a0ff 50%)}
+.swatch.rose{background:linear-gradient(120deg,#24101d 50%,#ff9fc5 50%)}
+.swatch.emerald{background:linear-gradient(120deg,#081d19 50%,#7ce6ad 50%)}
+.swatch.light{background:linear-gradient(120deg,#edf3f8 50%,#087e78 50%)}
+
+</style>
+</head>
+<body>
+<div id="authPanel" class="card">
+ <div class="brand"><div class="logo">✦</div><div><h1>TwoFriends</h1><p>বন্ধুত্বের ছোট্ট এক জায়গা</p></div></div>
+ <h2 id="authTitle">অ্যাকাউন্ট খুলুন</h2>
+ <p class="muted">শুধু পরিচিত ও বিশ্বাসযোগ্য বন্ধুদের যুক্ত করুন।</p>
+ <input id="nameInput" placeholder="আপনার নাম (নতুন অ্যাকাউন্টে)" autocomplete="name">
+ <input id="emailInput" type="email" placeholder="ইমেইল" autocomplete="email">
+ <input id="passwordInput" type="password" placeholder="পাসওয়ার্ড" autocomplete="new-password">
+ <button id="authBtn" style="width:100%">অ্যাকাউন্ট খুলুন</button>
+ <button id="toggleAuth" class="secondary" style="width:100%;margin-top:8px">আগে অ্যাকাউন্ট আছে? লগইন</button>
+ <div id="authStatus" class="status"></div>
+</div>
+<main id="app" class="app hidden">
+<header><div class="brand"><div class="logo">✦</div><div><h1>TwoFriends</h1><p>বন্ধুত্বের ছোট্ট এক জায়গা</p></div></div><button id="logoutBtn" class="secondary">লগআউট</button></header>
 <section id="home" class="screen active">
-<div class="welcome"><div class="eyebrow">YOUR SPACE, YOUR PEOPLE</div><h2>আজ কার সাথে আড্ডা হবে?</h2><p>আপনার পরিচিত বন্ধুদের সাথে কথা বলুন, গল্প শেয়ার করুন আর যোগাযোগ রাখুন।</p><button class="cta" onclick="document.getElementById('search').focus()">বন্ধু খুঁজুন&nbsp; →</button></div>
-<div class="sectionhead"><h3>অনলাইনে আছে</h3><a href="#" onclick="return false">সব দেখুন</a></div>
-<div class="online">
-<div class="person"><div class="avatar green">র<span class="dot"></span></div><span>রাফি</span></div>
-<div class="person"><div class="avatar pink">স<span class="dot"></span></div><span>সাদিয়া</span></div>
-<div class="person"><div class="avatar gold">আ<span class="dot"></span></div><span>আরিফ</span></div>
-<div class="person"><div class="avatar">ম<span class="dot"></span></div><span>মেহেদী</span></div>
-<div class="person"><div class="avatar pink">ন</div><span>নিশাত</span></div>
-</div>
-<div class="sectionhead"><h3>সাম্প্রতিক চ্যাট</h3><a href="#" onclick="return false">সব চ্যাট</a></div>
-<div class="search">⌕ <input id="search" placeholder="বন্ধুর নাম লিখে খুঁজুন..." oninput="filterChats(this.value)"></div>
-<div class="chatlist" id="chatlist">
-<div class="chat" data-name="রাফি" onclick="openChat('রাফি','র','green','অনলাইনে')"><div class="avatar green">র</div><div class="chatmain"><div class="chatname"><strong>রাফি</strong><span class="time">এখন</span></div><div class="preview">আজকে সময় হবে? একটু কথা ছিল।</div></div><span class="badge">2</span></div>
-<div class="chat" data-name="সাদিয়া" onclick="openChat('সাদিয়া','স','pink','অনলাইনে')"><div class="avatar pink">স</div><div class="chatmain"><div class="chatname"><strong>সাদিয়া</strong><span class="time">১০:৪২</span></div><div class="preview">ছবিগুলো অনেক সুন্দর হয়েছে 😊</div></div></div>
-<div class="chat" data-name="আরিফ" onclick="openChat('আরিফ','আ','gold','শেষ দেখা ১ ঘণ্টা আগে')"><div class="avatar gold">আ</div><div class="chatmain"><div class="chatname"><strong>আরিফ</strong><span class="time">গতকাল</span></div><div class="preview">ঠিক আছে, পরে কথা হবে।</div></div></div>
-</div>
-<div class="notice">🔒 নিরাপদে থাকুন: শুধু পরিচিত ও বিশ্বাসযোগ্য বন্ধুদের সাথেই যোগাযোগ করুন। ব্যক্তিগত তথ্য, পাসওয়ার্ড বা OTP শেয়ার করবেন না।</div>
+ <div class="welcome"><div style="color:var(--mint);font-size:11px;font-weight:800;letter-spacing:1px">YOUR SPACE, YOUR PEOPLE</div><h2>স্বাগতম, <span id="helloName">বন্ধু</span>!</h2><p class="muted">Invite Code অথবা Friend Request দিয়ে পরিচিত বন্ধুদের যুক্ত করুন।</p></div>
+ <div class="card"><div class="sectionhead"><h3>তোমার Invite Code</h3></div><div class="code" id="myCode">--------</div><p class="muted">এই কোড পরিচিত বন্ধুকে দাও। অপরিচিত কারও সঙ্গে ব্যক্তিগত তথ্য শেয়ার কোরো না।</p><button id="copyCode" class="secondary">কোড কপি</button></div>
+ <div class="sectionhead"><h3>Invite Code দিয়ে বন্ধু খুঁজুন</h3></div>
+ <div class="card"><input id="findCode" placeholder="বন্ধুর ৮ অক্ষরের কোড লিখুন" maxlength="8"><button id="sendRequestBtn" style="width:100%">Friend Request পাঠান</button><div id="findStatus" class="status"></div></div>
+ <div class="sectionhead"><h3>বন্ধুত্বের অনুরোধ</h3></div><div id="requestsList" class="muted">লোড হচ্ছে…</div>
 </section>
-<section id="friends" class="screen"><div class="sectionhead"><h3>আপনার বন্ধুরা</h3></div><div class="empty">বন্ধুদের তালিকা এখানে দেখা যাবে।</div></section>
-<section id="profile" class="screen"><div class="sectionhead"><h3>প্রোফাইল</h3></div><div class="chat" style="cursor:default"><div class="avatar">ত</div><div class="chatmain"><strong>আপনার প্রোফাইল</strong><div class="preview">TwoFriends সদস্য</div></div></div><div class="notice">এটি একটি UI ডেমো। বাস্তব অ্যাকাউন্ট, সার্ভার বা অনলাইন মেসেজিং এখনো যুক্ত করা হয়নি।</div></section>
-<nav><button class="active" onclick="tab('home',this)"><b>⌂</b>হোম</button><button onclick="tab('friends',this)"><b>♧</b>বন্ধুরা</button><button onclick="tab('profile',this)"><b>◎</b>প্রোফাইল</button></nav>
+<section id="friends" class="screen"><div class="sectionhead"><h3>তোমার বন্ধুরা</h3></div><div id="friendsList" class="muted">লোড হচ্ছে…</div></section>
+<section id="profile" class="screen"><div class="sectionhead"><h3>প্রোফাইল</h3></div><div class="card"><strong id="profileName"></strong><p class="muted" id="profileEmail"></p><p class="muted">তোমার Invite Code: <span id="profileCode" class="code"></span></p></div><div class="sectionhead"><h3>নিজের পছন্দের থিম</h3></div><div class="card theme-card"><p class="muted">অ্যাপের রং নিজের মতো বেছে নাও। পছন্দের থিম এই ডিভাইসে সেভ থাকবে।</p><div class="theme-grid"><button type="button" class="theme-choice" data-theme-choice="midnight"><i class="swatch midnight"></i><span>Midnight</span></button><button type="button" class="theme-choice" data-theme-choice="ocean"><i class="swatch ocean"></i><span>Ocean</span></button><button type="button" class="theme-choice" data-theme-choice="purple"><i class="swatch purple"></i><span>Purple</span></button><button type="button" class="theme-choice" data-theme-choice="rose"><i class="swatch rose"></i><span>Rose</span></button><button type="button" class="theme-choice" data-theme-choice="emerald"><i class="swatch emerald"></i><span>Emerald</span></button><button type="button" class="theme-choice" data-theme-choice="light"><i class="swatch light"></i><span>Light</span></button></div><p class="muted" id="themeStatus" aria-live="polite">বর্তমান থিম: Midnight</p></div><div class="notice">নিরাপত্তা: পাসওয়ার্ড বা OTP কাউকে দেবে না। অস্বস্তিকর যোগাযোগ হলে বন্ধুকে সরিয়ে দাও এবং বিশ্বস্ত অভিভাবক/বড় কাউকে জানাও।</div></section>
+<nav><button class="active" data-tab="home">⌂<br>হোম</button><button data-tab="friends">♧<br>বন্ধুরা</button><button data-tab="profile">◎<br>প্রোফাইল</button></nav>
 </main>
-<div class="chatview" id="chatview"><div class="chatbar"><button class="back" onclick="closeChat()">‹</button><div class="avatar green" id="chatavatar">র</div><div><strong id="chatperson">রাফি</strong><small id="chatstatus">অনলাইনে</small></div></div><div class="messages" id="messages"><div class="bubble">হ্যালো! কেমন আছো?<span class="stamp">১০:৩০</span></div><div class="bubble me">ভালো আছি। তুমি কেমন?<span class="stamp">১০:৩১</span></div><div class="bubble">আমিও ভালো। আজকে সময় হবে? একটু কথা ছিল।<span class="stamp">১০:৩২</span></div></div><form class="composer" onsubmit="sendMessage(event)"><input id="messageInput" placeholder="মেসেজ লিখুন..." autocomplete="off"><button aria-label="Send">➤</button></form></div>
+<div id="chatPanel"><div class="chatbar"><button id="closeChat">‹</button><div><strong id="chatName">বন্ধু</strong><small class="muted" id="chatHint">ব্যক্তিগত চ্যাট</small></div></div><div class="messages" id="messages"></div><form class="composer" id="messageForm"><button type="button" id="recordBtn" aria-label="ভয়েস রেকর্ড শুরু">🎙️</button><input id="messageInput" placeholder="মেসেজ লিখুন…" maxlength="2000" autocomplete="off"><button type="submit">➤</button></form></div>
+<div id="toast" class="status" style="position:fixed;bottom:78px;left:15px;right:15px;text-align:center;z-index:8"></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js">
+// Theme preference is stored locally on this device.
+const themeNames={midnight:"Midnight",ocean:"Ocean",purple:"Purple",rose:"Rose",emerald:"Emerald",light:"Light"};
+function applyTheme(name){
+ if(!themeNames[name]) name="midnight";
+ document.body.dataset.theme=name;
+ try{localStorage.setItem("twofriends-theme",name)}catch(e){}
+ document.querySelectorAll("[data-theme-choice]").forEach(b=>b.classList.toggle("selected",b.dataset.themeChoice===name));
+ const status=document.getElementById("themeStatus");
+ if(status) status.textContent="বর্তমান থিম: "+themeNames[name];
+}
+let savedTheme="midnight";
+try{savedTheme=localStorage.getItem("twofriends-theme")||"midnight"}catch(e){}
+applyTheme(savedTheme);
+document.querySelectorAll("[data-theme-choice]").forEach(b=>b.addEventListener("click",()=>applyTheme(b.dataset.themeChoice)));
+
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
 <script>
-function tab(id,btn){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
-function filterChats(q){document.querySelectorAll('.chatlist .chat').forEach(c=>c.style.display=c.dataset.name.toLowerCase().includes(q.toLowerCase())?'flex':'none')}
-function openChat(name,letter,color,status){document.getElementById('chatperson').textContent=name;document.getElementById('chatavatar').textContent=letter;document.getElementById('chatavatar').className='avatar '+color;document.getElementById('chatstatus').textContent=status;document.getElementById('chatview').classList.add('show')}
-function closeChat(){document.getElementById('chatview').classList.remove('show')}
-function sendMessage(e){e.preventDefault();let i=document.getElementById('messageInput'),v=i.value.trim();if(!v)return;let b=document.createElement('div');b.className='bubble me';b.textContent=v;let s=document.createElement('span');s.className='stamp';s.textContent='এখন';b.appendChild(s);document.getElementById('messages').appendChild(b);i.value='';document.getElementById('messages').scrollTop=999999}
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+const firebaseConfig = {
+ apiKey: "AIzaSyDOfRVdftN3GZsq78LaTzz2u3JNhhdlvc",
+ authDomain: "twofriends-901a0.firebaseapp.com",
+ projectId: "twofriends-901a0",
+ storageBucket: "twofriends-901a0.firebasestorage.app",
+ messagingSenderId: "11639426097",
+ appId: "1:11639426097:web:d43363a4d536d180d31910"
+};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(), db=firebase.firestore(), storage=firebase.storage();
+let mediaRecorder=null, audioChunks=[], recordingStream=null, recordingChatId=null;
+let currentUser=null, profile=null, authMode="signup", activeChat=null, stopMessages=null, stopRequests=null, stopFriends=null;
+const $=id=>document.getElementById(id);
+function say(id,msg){$(id).textContent=msg}
+function toast(msg){say("toast",msg);setTimeout(()=>say("toast",""),3200)}
+function makeCode(){const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let out="";for(let i=0;i<8;i++)out+=chars[Math.floor(Math.random()*chars.length)];return out}
+function pairId(a,b){return [a,b].sort().join("_")}
+function switchMode(){authMode=authMode==="signup"?"login":"signup";$("nameInput").classList.toggle("hidden",authMode==="login");say("authTitle",authMode==="signup"?"অ্যাকাউন্ট খুলুন":"লগইন করুন");say("authBtn",authMode==="signup"?"অ্যাকাউন্ট খুলুন":"লগইন");say("toggleAuth",authMode==="signup"?"আগে অ্যাকাউন্ট আছে? লগইন":"নতুন অ্যাকাউন্ট খুলুন")}
+$("toggleAuth").onclick=switchMode;
+$("authBtn").onclick=async()=>{const email=$("emailInput").value.trim(),pass=$("passwordInput").value,name=$("nameInput").value.trim();say("authStatus","একটু অপেক্ষা করো…");try{if(authMode==="signup"){if(!name)throw Error("তোমার নাম লিখো।");const cred=await auth.createUserWithEmailAndPassword(email,pass);await createProfile(cred.user,name)}else{await auth.signInWithEmailAndPassword(email,pass)}}catch(e){say("authStatus",friendly(e))}};
+function friendly(e){const m=e.code||"";if(m.includes("email-already"))return"এই ইমেইলে অ্যাকাউন্ট আছে। লগইন করো।";if(m.includes("weak-password"))return"পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের করো।";if(m.includes("invalid-email"))return"ইমেইল ঠিকভাবে লিখো।";if(m.includes("wrong-password")||m.includes("invalid-credential"))return"ইমেইল বা পাসওয়ার্ড মিলছে না।";return e.message||"কাজটি করা যায়নি।"}
+async function createProfile(user,name){let code=makeCode(),ref=db.collection("inviteCodes").doc(code);for(let i=0;i<5;i++){try{await db.runTransaction(async tx=>{const snap=await tx.get(ref);if(snap.exists)throw Error("CODE_TAKEN");tx.set(ref,{uid:user.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});tx.set(db.collection("users").doc(user.uid),{uid:user.uid,name,email:user.email,inviteCode:code,createdAt:firebase.firestore.FieldValue.serverTimestamp()})});return}catch(e){if(e.message!=="CODE_TAKEN")throw e;code=makeCode();ref=db.collection("inviteCodes").doc(code)}}throw Error("কোড তৈরি করা যায়নি, আবার চেষ্টা করো।")}
+auth.onAuthStateChanged(async user=>{if(!user){currentUser=null;$("app").classList.add("hidden");$("authPanel").classList.remove("hidden");return}currentUser=user;try{let snap=await db.collection("users").doc(user.uid).get();if(!snap.exists){$("authPanel").classList.remove("hidden");$("app").classList.add("hidden");say("authStatus","প্রোফাইল পাওয়া যায়নি। নতুন অ্যাকাউন্ট তৈরি করে চেষ্টা করো।");return}profile=snap.data();$("authPanel").classList.add("hidden");$("app").classList.remove("hidden");say("helloName",profile.name);say("myCode",profile.inviteCode);say("profileName",profile.name);say("profileEmail",profile.email||"");say("profileCode",profile.inviteCode);listenRequests();listenFriends()}catch(e){say("authStatus",friendly(e))}});
+$("logoutBtn").onclick=()=>auth.signOut();
+$("copyCode").onclick=async()=>{try{await navigator.clipboard.writeText(profile.inviteCode);toast("Invite Code কপি হয়েছে")}catch(e){toast("কোডটি হাতে কপি করো: "+profile.inviteCode)}};
+$("sendRequestBtn").onclick=async()=>{const code=$("findCode").value.trim().toUpperCase();say("findStatus","খুঁজছি…");try{if(!/^[A-HJ-NP-Z2-9]{8}$/.test(code))throw Error("৮ অক্ষরের সঠিক Invite Code লিখো।");const codeSnap=await db.collection("inviteCodes").doc(code).get();if(!codeSnap.exists)throw Error("এই কোড পাওয়া যায়নি।");const receiver=codeSnap.data().uid;if(receiver===currentUser.uid)throw Error("নিজের কোডে অনুরোধ পাঠানো যাবে না।");const rid=currentUser.uid+"_"+receiver;const ref=db.collection("friendRequests").doc(rid);const old=await ref.get();if(old.exists)throw Error("এই ব্যক্তিকে আগে থেকেই অনুরোধ পাঠানো হয়েছে বা অনুরোধ আছে।");const reverse=await db.collection("friendRequests").doc(receiver+"_"+currentUser.uid).get();if(reverse.exists&&reverse.data().status==="pending")throw Error("এই ব্যক্তি ইতিমধ্যে তোমাকে অনুরোধ পাঠিয়েছে—নিচে Incoming Requests দেখো।");await ref.set({senderUid:currentUser.uid,receiverUid:receiver,status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()});say("findStatus","Friend Request পাঠানো হয়েছে!");$("findCode").value=""}catch(e){say("findStatus",friendly(e))}};
+function listenRequests(){if(stopRequests)stopRequests();stopRequests=db.collection("friendRequests").where("receiverUid","==",currentUser.uid).where("status","==","pending").onSnapshot(async qs=>{const box=$("requestsList");box.innerHTML="";if(qs.empty){box.textContent="নতুন কোনো অনুরোধ নেই।";return}for(const d of qs.docs){const r=d.data(),u=await db.collection("users").doc(r.senderUid).get(),name=u.exists?u.data().name:"একজন সদস্য";const el=document.createElement("div");el.className="item";const strong=document.createElement("strong");strong.textContent=name;const small=document.createElement("small");small.textContent="তোমাকে বন্ধু হতে অনুরোধ পাঠিয়েছে";const actions=document.createElement("div");actions.className="actions";const yes=document.createElement("button");yes.textContent="গ্রহণ";yes.onclick=()=>acceptRequest(d.id,r);const no=document.createElement("button");no.textContent="প্রত্যাখ্যান";no.className="danger";no.onclick=()=>rejectRequest(d.id);actions.append(yes,no);el.append(strong,small,actions);box.append(el)}},e=>toast(friendly(e)))}
+async function acceptRequest(id,r){try{const batch=db.batch();batch.update(db.collection("friendRequests").doc(id),{status:"accepted",respondedAt:firebase.firestore.FieldValue.serverTimestamp()});batch.set(db.collection("friends").doc(currentUser.uid).collection("list").doc(r.senderUid),{uid:r.senderUid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});batch.set(db.collection("friends").doc(r.senderUid).collection("list").doc(currentUser.uid),{uid:currentUser.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});await batch.commit();toast("বন্ধু যুক্ত হয়েছে!")}catch(e){toast(friendly(e))}}
+async function rejectRequest(id){try{await db.collection("friendRequests").doc(id).update({status:"rejected",respondedAt:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){toast(friendly(e))}}
+function listenFriends(){if(stopFriends)stopFriends();stopFriends=db.collection("friends").doc(currentUser.uid).collection("list").onSnapshot(async qs=>{const box=$("friendsList");box.innerHTML="";if(qs.empty){box.textContent="এখনো বন্ধু যুক্ত হয়নি। Invite Code দিয়ে পরিচিত বন্ধুকে যুক্ত করো।";return}for(const d of qs.docs){const u=await db.collection("users").doc(d.id).get();if(!u.exists)continue;const data=u.data(),el=document.createElement("div");el.className="item";const strong=document.createElement("strong");strong.textContent=data.name;const small=document.createElement("small");small.textContent="বন্ধু";const btn=document.createElement("button");btn.textContent="চ্যাট খুলুন";btn.onclick=()=>openChat(data.uid,data.name);el.append(strong,small,btn);box.append(el)}},e=>toast(friendly(e)))}
+async function openChat(uid,name){try{const fr=await db.collection("friends").doc(currentUser.uid).collection("list").doc(uid).get();if(!fr.exists)throw Error("চ্যাটের আগে Friend Request গ্রহণ করতে হবে।");activeChat={uid,name,id:pairId(currentUser.uid,uid)};const chatRef=db.collection("chats").doc(activeChat.id);const chatSnap=await chatRef.get();if(!chatSnap.exists){await chatRef.set({members:[currentUser.uid,uid].sort(),createdAt:firebase.firestore.FieldValue.serverTimestamp()})}say("chatName",name);$("chatPanel").classList.add("show");if(stopMessages)stopMessages();stopMessages=db.collection("chats").doc(activeChat.id).collection("messages").orderBy("createdAt").onSnapshot(qs=>{const box=$("messages");box.innerHTML="";qs.forEach(d=>{const m=d.data(),b=document.createElement("div");b.className="bubble"+(m.senderUid===currentUser.uid?" me":"");if(m.type==="audio"&&m.audioUrl){const player=document.createElement("audio");player.controls=true;player.src=m.audioUrl;player.className="voicePlayer";player.preload="metadata";b.append(player);if(m.duration)b.append(document.createTextNode("ভয়েস মেসেজ · "+m.duration+" সেকেন্ড"))}else{b.append(document.createTextNode(m.text||""))}const stamp=document.createElement("small");stamp.textContent=m.senderUid===currentUser.uid?"তুমি":"বন্ধু";b.append(stamp);box.append(b)});box.scrollTop=box.scrollHeight},e=>toast(friendly(e)))}catch(e){toast(friendly(e))}}
+$("closeChat").onclick=()=>{if(mediaRecorder&&mediaRecorder.state==="recording"){mediaRecorder.onstop=null;mediaRecorder.stop();if(recordingStream)recordingStream.getTracks().forEach(t=>t.stop());recordingStream=null;mediaRecorder=null;$("recordBtn").classList.remove("recording");$("recordBtn").textContent="🎙️"}$("chatPanel").classList.remove("show");if(stopMessages)stopMessages();stopMessages=null;activeChat=null};
+$("messageForm").onsubmit=async e=>{e.preventDefault();const text=$("messageInput").value.trim();if(!text||!activeChat)return;try{const fr=await db.collection("friends").doc(currentUser.uid).collection("list").doc(activeChat.uid).get();if(!fr.exists)throw Error("এই ব্যবহারকারী আর তোমার বন্ধু তালিকায় নেই।");await db.collection("chats").doc(activeChat.id).collection("messages").add({senderUid:currentUser.uid,type:"text",text,createdAt:firebase.firestore.FieldValue.serverTimestamp()});$("messageInput").value=""}catch(e){toast(friendly(e))}};
+async function startVoiceRecording(){if(!activeChat)throw Error("আগে বন্ধুর চ্যাট খুলুন।");if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error("এই ব্রাউজারে ভয়েস রেকর্ডিং সমর্থিত নয়। Chrome দিয়ে HTTPS সাইট খুলুন।");const friend=await db.collection("friends").doc(currentUser.uid).collection("list").doc(activeChat.uid).get();if(!friend.exists)throw Error("শুধু বন্ধুদের চ্যাটে ভয়েস পাঠানো যাবে।");recordingStream=await navigator.mediaDevices.getUserMedia({audio:true});audioChunks=[];recordingChatId=activeChat.id;let options={};if(MediaRecorder.isTypeSupported("audio/webm;codecs=opus"))options.mimeType="audio/webm;codecs=opus";mediaRecorder=new MediaRecorder(recordingStream,options);mediaRecorder.ondataavailable=e=>{if(e.data&&e.data.size)audioChunks.push(e.data)};mediaRecorder.onstop=async()=>{const stream=recordingStream;recordingStream=null;if(stream)stream.getTracks().forEach(t=>t.stop());const blob=new Blob(audioChunks,{type:mediaRecorder.mimeType||"audio/webm"});audioChunks=[];const chatId=recordingChatId;recordingChatId=null;if(blob.size===0){toast("রেকর্ডিং পাওয়া যায়নি। আবার চেষ্টা করো।");return}try{if(!activeChat||activeChat.id!==chatId)throw Error("চ্যাট বন্ধ হয়েছে। আবার খুলে ভয়েস পাঠাও।");const friendCheck=await db.collection("friends").doc(currentUser.uid).collection("list").doc(activeChat.uid).get();if(!friendCheck.exists)throw Error("এই ব্যক্তি আর তোমার বন্ধু তালিকায় নেই।");const fileName=Date.now()+"_"+Math.random().toString(36).slice(2)+".webm";const ref=storage.ref().child("chats/"+chatId+"/"+currentUser.uid+"/"+fileName);const snap=await ref.put(blob,{contentType:blob.type||"audio/webm"});const audioUrl=await snap.ref.getDownloadURL();const duration=Math.max(1,Math.round((blob.size?voiceDuration:1)));await db.collection("chats").doc(chatId).collection("messages").add({senderUid:currentUser.uid,type:"audio",audioUrl,duration,createdAt:firebase.firestore.FieldValue.serverTimestamp()});toast("ভয়েস মেসেজ পাঠানো হয়েছে")}catch(e){toast("ভয়েস পাঠানো যায়নি: "+friendly(e))}};mediaRecorder.start();$("recordBtn").classList.add("recording");$("recordBtn").textContent="■";$("recordBtn").setAttribute("aria-label","রেকর্ডিং থামিয়ে পাঠান");toast("রেকর্ড হচ্ছে… শেষ হলে ■ চাপ দাও")}
+let voiceStartedAt=0,voiceDuration=1;
+$("recordBtn").onclick=async()=>{try{if(mediaRecorder&&mediaRecorder.state==="recording"){voiceDuration=Math.max(1,Math.round((Date.now()-voiceStartedAt)/1000));mediaRecorder.stop();$("recordBtn").classList.remove("recording");$("recordBtn").textContent="🎙️";$("recordBtn").setAttribute("aria-label","ভয়েস রেকর্ড শুরু");toast("ভয়েস পাঠানো হচ্ছে…")}else{voiceStartedAt=Date.now();await startVoiceRecording()}}catch(e){toast(friendly(e));if(recordingStream){recordingStream.getTracks().forEach(t=>t.stop());recordingStream=null}$("recordBtn").classList.remove("recording");$("recordBtn").textContent="🎙️"}};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(b.dataset.tab).classList.add("active");document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b))});
+</script>
+</body></html>
