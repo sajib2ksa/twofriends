@@ -150,7 +150,8 @@ body[data-theme="light"] .secondary{background:#dce8f1;color:#20364a}
 </main>
 <div id="chatPanel"><div class="chatbar"><button id="closeChat">‹</button><div><strong id="chatName">বন্ধু</strong><small class="muted" id="chatHint">ব্যক্তিগত চ্যাট</small></div></div><div class="messages" id="messages"></div><form class="composer" id="messageForm"><input id="messageInput" placeholder="মেসেজ লিখুন…" maxlength="2000" autocomplete="off"><button type="submit">➤</button></form></div>
 <div id="toast" class="status" style="position:fixed;bottom:78px;left:15px;right:15px;text-align:center;z-index:8"></div>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js">
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script>
 // Theme preference is stored locally on this device.
 const themeNames={midnight:"Midnight",ocean:"Ocean",purple:"Purple",rose:"Rose",emerald:"Emerald",light:"Light"};
 function applyTheme(name){
