@@ -1,1 +1,1 @@
-# twofriends
+# TwoFriend
